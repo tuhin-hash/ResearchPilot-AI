@@ -1,19 +1,26 @@
 # ResearchPilot AI
 
-An open-source, zero-cost AI-powered academic research assistant built with **Dify Community Edition**, **Ollama** (local LLM & embeddings), **RAG**, **FastAPI**, and **Next.js**.
+An open-source, zero-cost AI-powered academic research assistant built with **Dify Cloud (Sandbox)**, **Google Gemini & Groq** (free-tier APIs), **Google Sheets & Apps Script**, **FastAPI**, and **Next.js**.
 
-> **Status:** Project initialization in progress (Phase 1–2).
+> **Status:** Phase 1 complete (Architecture, Provider Limits & Security Planning).
 
 ## Overview
 
-ResearchPilot AI helps researchers and students analyze academic papers, synthesize literature reviews, detect research gaps, compare methodologies across studies, and generate study quizzes and viva questions — running 100% locally on consumer hardware with strict citation grounding.
+ResearchPilot AI helps researchers and students analyze public academic papers, synthesize literature reviews, detect research gaps, compare methodologies across studies, and generate study quizzes and viva questions — with strict separation between **extracted paper evidence** and **AI-generated interpretations**.
 
-## Planned Architecture
+## Architecture
 
-- **LLM & Embeddings:** Ollama (`llama3.2:3b` + local embedding model)
-- **Orchestration & RAG:** Dify Community Edition (self-hosted via Docker Compose)
-- **Backend API:** Python FastAPI (secure Dify integration, validation, file handling)
+- **AI & RAG Engine:** Dify Cloud (Sandbox) — Knowledge Base (`gemini-embedding-001`) + 5 core workflows (within ≤ 5 Dify Apps)
+- **LLM Providers (Free Tier):** Google AI Studio (`gemini-2.5-flash` + `gemini-embedding-001`) & Groq (chat completions)
+- **Persistence & Automation:** Private Google Sheets (`langgenius/google_sheets` OAuth 2.0) + Google Apps Script (`UrlFetchApp` + `PropertiesService`)
+- **Backend API:** Python FastAPI (PDF validation, secure Dify API proxy, optional local Ollama offline eval)
 - **Frontend UI:** Next.js + TypeScript + Tailwind CSS
+
+### Documentation
+- [System Architecture & Vertical Slice Strategy](docs/architecture.md)
+- [Dify Cloud Limits, Providers & Google Sheets Auth](docs/providers-and-limits.md)
+- [Integration & Security Plan](docs/security-and-integration.md)
+- [Implementation Checklist](docs/implementation-checklist.md)
 
 ## Project Structure
 
@@ -21,12 +28,12 @@ ResearchPilot AI helps researchers and students analyze academic papers, synthes
 ResearchPilot-AI/
 ├── backend/        # FastAPI integration service
 ├── frontend/       # Next.js + TypeScript academic SaaS UI
-├── docker/dify/    # Self-hosted Dify Community Edition configuration
 ├── workflows/      # Exported Dify workflow DSLs and documentation
 ├── evaluation/     # RAG & workflow evaluation suite (20+ test cases)
-└── docs/           # Architecture diagrams, setup guides, screenshots
+├── docs/           # Architecture, provider limits, security plan, checklist
+└── docker/dify/    # Preserved self-hosted Dify reference (inactive)
 ```
 
 ## License
 
-Open-source (details to be finalized).
+Open-source (MIT / details to be finalized).
