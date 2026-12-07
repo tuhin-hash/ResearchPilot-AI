@@ -2,8 +2,10 @@
 .env
 .env.*
 !.env.example
+!.env.*.example
 docker/dify/.env
 !docker/dify/.env.example
+!docker/dify/.env.*.example
 *.pem
 *.key
 
